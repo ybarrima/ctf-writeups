@@ -1,0 +1,27 @@
+#!/bin/bash
+# Usage: ./newproject <ProjectName>
+# Creates a new project directory with the Linux Makefile ready to go.
+
+if [ -z "$1" ]; then
+    echo "Usage: ./newproject <ProjectName>"
+    exit 1
+fi
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+TARGET_DIR="$SCRIPT_DIR/$1"
+
+if [ -d "$TARGET_DIR" ]; then
+    echo "Directory '$1' already exists."
+    # Still copy Makefile if missing
+    if [ ! -f "$TARGET_DIR/Makefile" ]; then
+        cp "$SCRIPT_DIR/Templates/Linux_files/makefile.txt" "$TARGET_DIR/Makefile"
+        echo "Makefile added to existing directory '$1'."
+    else
+        echo "Makefile already present — nothing changed."
+    fi
+    exit 0
+fi
+
+mkdir "$TARGET_DIR"
+cp "$SCRIPT_DIR/Templates/Linux_files/makefile.txt" "$TARGET_DIR/Makefile"
+echo "Created '$1/' with Makefile ready."
